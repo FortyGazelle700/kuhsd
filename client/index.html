@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Outlaw Forge — KU HSD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Arbutus&family=Arizonia&family=Diplomata&family=Ewert&family=Peralta&family=Rancho&family=Rye&family=Sancreek&family=Smokum&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/index.css" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <script src="/scripts/index.js" type="module" defer></script>
+    <script src="/build/tracking-min.js"></script>
+    <script src="/build/data/face-min.js"></script>
+    <script src="/scripts/crop.js" defer></script>
+  </head>
+  <body>
+    <!-- hidden link used to download files -->
+    <a href="" id="download-link" download></a>
+    <canvas id="cropped" width="320" height="240"></canvas>
+    <!-- header -->
+    <div class="nav">
+      <h1><i data-lucide="gavel"></i> Outlaw Forge</h1>
+      <div class="credits">
+        <span>
+          Made with ♥ by
+          <a href="https://www.bluefla.me" target="_blank">Drake Semchyshyn</a>
+        </span>
+        <span>
+          Created for the
+          <a
+            href="https://engr.ku.edu/high-school-design-competition"
+            target="_blank"
+            >KU High School Design Challenge</a
+          >
+        </span>
+      </div>
+    </div>
+    <div class="outer-container">
+      <!-- option selectors -->
+      <div class="sidebar">
+        <div class="header">
+          <h2><i data-lucide="palette"></i> Customize</h2>
+        </div>
+        <div class="options">
+          <div class="option">
+            <span><i data-lucide="presentation"></i> Preset</span>
+            <div class="preset-container">
+              <button class="preset" data-preset="1">
+                <img src="/assets/images/preset/preset_1.png" />
+              </button>
+              <button class="preset" data-preset="2">
+                <img src="/assets/images/preset/preset_2.png" />
+              </button>
+            </div>
+          </div>
+          <!-- name & adjacent -->
+          <label class="option">
+            <span><i data-lucide="user-round"></i> Name</span>
+            <input type="text" id="name.label" placeholder="John Doe" />
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Align</span>
+              <select data-size="mini" id="name.align">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="start">
+                  <span class="option-label">Start</span>
+                </option>
+                <option value="center" selected>
+                  <span class="option-label">Center</span>
+                </option>
+                <option value="end">
+                  <span class="option-label">End</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Name</span>
+              <select data-size="mini" id="name.font">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="arbutus">
+                  <span class="option-label">Arbutus</span>
+                </option>
+                <option value="arial" selected>
+                  <span class="option-label">Arial</span>
+                </option>
+                <option value="arizonia" selected>
+                  <span class="option-label">Arizonia</span>
+                </option>
+                <option value="ewert">
+                  <span class="option-label">Ewert</span>
+                </option>
+                <option value="peralta">
+                  <span class="option-label">Peralta</span>
+                </option>
+                <option value="diplomata">
+                  <span class="option-label">Diplomata</span>
+                </option>
+                <option value="rancho">
+                  <span class="option-label">Rancho</span>
+                </option>
+                <option value="rye">
+                  <span class="option-label">Rye</span>
+                </option>
+                <option value="smokum">
+                  <span class="option-label">Smokum</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Size</span>
+              <select data-size="mini" id="name.size">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="xsmall">
+                  <span class="option-label">X-Small</span>
+                </option>
+                <option value="small">
+                  <span class="option-label">Small</span>
+                </option>
+                <option value="medium">
+                  <span class="option-label">Regular</span>
+                </option>
+                <option value="large">
+                  <span class="option-label">Large</span>
+                </option>
+                <option value="xlarge" selected>
+                  <span class="option-label">X-Large</span>
+                </option>
+                <option value="xxlarge">
+                  <span class="option-label">XX-Large</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Color</span>
+              <input
+                type="color"
+                id="name.color"
+                value="#66490a"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Vertical Position</span>
+              <input
+                type="number"
+                id="name.position"
+                min="0"
+                max="100"
+                step="1"
+                value="30"
+                data-size="mini"
+              />
+            </label>
+          </div>
+          <!-- location & adjacent -->
+          <label class="option">
+            <span><i data-lucide="map-pin"></i> Location</span>
+            <input
+              type="text"
+              id="location.label"
+              placeholder="New York City, NY"
+            />
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Align</span>
+              <select data-size="mini" id="location.align">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="start">
+                  <span class="option-label">Start</span>
+                </option>
+                <option value="center" selected>
+                  <span class="option-label">Center</span>
+                </option>
+                <option value="end">
+                  <span class="option-label">End</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Name</span>
+              <select data-size="mini" id="location.font">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="arbutus">
+                  <span class="option-label">Arbutus</span>
+                </option>
+                <option value="arial">
+                  <span class="option-label">Arial</span>
+                </option>
+                <option value="arizonia">
+                  <span class="option-label">Arizonia</span>
+                </option>
+                <option value="ewert">
+                  <span class="option-label">Ewert</span>
+                </option>
+                <option value="peralta" selected>
+                  <span class="option-label">Peralta</span>
+                </option>
+                <option value="diplomata">
+                  <span class="option-label">Diplomata</span>
+                </option>
+                <option value="rancho">
+                  <span class="option-label">Rancho</span>
+                </option>
+                <option value="rye">
+                  <span class="option-label">Rye</span>
+                </option>
+                <option value="smokum">
+                  <span class="option-label">Smokum</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Size</span>
+              <select data-size="mini" id="location.size">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="xsmall">
+                  <span class="option-label">X-Small</span>
+                </option>
+                <option value="small">
+                  <span class="option-label">Small</span>
+                </option>
+                <option value="regular" selected>
+                  <span class="option-label">Regular</span>
+                </option>
+                <option value="large">
+                  <span class="option-label">Large</span>
+                </option>
+                <option value="xlarge">
+                  <span class="option-label">X-Large</span>
+                </option>
+                <option value="xxlarge">
+                  <span class="option-label">XX-Large</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Color</span>
+              <input
+                type="color"
+                id="location.color"
+                value="#66490a"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Vertical Position</span>
+              <input
+                type="number"
+                id="location.position"
+                min="0"
+                max="100"
+                step="1"
+                value="80"
+                data-size="mini"
+              />
+            </label>
+          </div>
+          <!-- primary label & adjacent -->
+          <label class="option">
+            <span><i data-lucide="tag"></i> Primary Label</span>
+            <input
+              type="text"
+              id="label.label"
+              placeholder="WANTED"
+              value="WANTED"
+            />
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Align</span>
+              <select data-size="mini" id="label.align">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="start">
+                  <span class="option-label">Start</span>
+                </option>
+                <option value="center" selected>
+                  <span class="option-label">Center</span>
+                </option>
+                <option value="end">
+                  <span class="option-label">End</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Name</span>
+              <select data-size="mini" id="label.font">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="arbutus">
+                  <span class="option-label">Arbutus</span>
+                </option>
+                <option value="arial">
+                  <span class="option-label">Arial</span>
+                </option>
+                <option value="arizonia">
+                  <span class="option-label">Arizonia</span>
+                </option>
+                <option value="ewert">
+                  <span class="option-label">Ewert</span>
+                </option>
+                <option value="peralta">
+                  <span class="option-label">Peralta</span>
+                </option>
+                <option value="diplomata">
+                  <span class="option-label">Diplomata</span>
+                </option>
+                <option value="rancho">
+                  <span class="option-label">Rancho</span>
+                </option>
+                <option value="rye" selected>
+                  <span class="option-label">Rye</span>
+                </option>
+                <option value="smokum">
+                  <span class="option-label">Smokum</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Size</span>
+              <select data-size="mini" id="label.size">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="xsmall">
+                  <span class="option-label">X-Small</span>
+                </option>
+                <option value="small">
+                  <span class="option-label">Small</span>
+                </option>
+                <option value="regular">
+                  <span class="option-label">Regular</span>
+                </option>
+                <option value="large">
+                  <span class="option-label">Large</span>
+                </option>
+                <option value="xlarge">
+                  <span class="option-label">X-Large</span>
+                </option>
+                <option value="xxlarge" selected>
+                  <span class="option-label">XX-Large</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Color</span>
+              <input
+                type="color"
+                id="label.color"
+                value="#66490a"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Vertical Position</span>
+              <input
+                type="number"
+                id="label.position"
+                min="0"
+                max="100"
+                step="1"
+                value="20"
+                data-size="mini"
+              />
+            </label>
+          </div>
+          <!-- secondary label & adjacent -->
+          <label class="option">
+            <span><i data-lucide="tag"></i> Secondary Label</span>
+            <input
+              type="text"
+              id="label2.label"
+              placeholder="Bounty: $5000"
+              value=""
+            />
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Align</span>
+              <select data-size="mini" id="label2.align">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="start">
+                  <span class="option-label">Start</span>
+                </option>
+                <option value="center" selected>
+                  <span class="option-label">Center</span>
+                </option>
+                <option value="end">
+                  <span class="option-label">End</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Name</span>
+              <select data-size="mini" id="label2.font">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="arbutus">
+                  <span class="option-label">Arbutus</span>
+                </option>
+                <option value="arial">
+                  <span class="option-label">Arial</span>
+                </option>
+                <option value="arizonia">
+                  <span class="option-label">Arizonia</span>
+                </option>
+                <option value="ewert">
+                  <span class="option-label">Ewert</span>
+                </option>
+                <option value="peralta">
+                  <span class="option-label">Peralta</span>
+                </option>
+                <option value="diplomata">
+                  <span class="option-label">Diplomata</span>
+                </option>
+                <option value="rancho">
+                  <span class="option-label">Rancho</span>
+                </option>
+                <option value="rye" selected>
+                  <span class="option-label">Rye</span>
+                </option>
+                <option value="smokum">
+                  <span class="option-label">Smokum</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Size</span>
+              <select data-size="mini" id="label2.size">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="xsmall">
+                  <span class="option-label">X-Small</span>
+                </option>
+                <option value="small">
+                  <span class="option-label">Small</span>
+                </option>
+                <option value="regular">
+                  <span class="option-label">Regular</span>
+                </option>
+                <option value="large">
+                  <span class="option-label">Large</span>
+                </option>
+                <option value="xlarge">
+                  <span class="option-label">X-Large</span>
+                </option>
+                <option value="xxlarge" selected>
+                  <span class="option-label">XX-Large</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Font Color</span>
+              <input
+                type="color"
+                id="label2.color"
+                value="#66490a"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Vertical Position</span>
+              <input
+                type="number"
+                id="label2.position"
+                min="0"
+                max="100"
+                step="1"
+                value="70"
+                data-size="mini"
+              />
+            </label>
+          </div>
+          <!-- photo selection & style -->
+          <div class="option">
+            <span><i data-lucide="image"></i> Photo</span>
+            <div class="photo-container">
+              <div class="photo-options">
+                <div class="label-separator">Current Photo</div>
+                <div id="current-photo">
+                  <span class="none-label"></span>
+                  <img src="" alt="Current Photo" />
+                </div>
+                <div class="label-separator">Include Your Own</div>
+                <button popovertarget="take-photo" class="upload-button">
+                  <i data-lucide="camera"></i>
+                  <span>Take Photo</span>
+                </button>
+                <div id="take-photo" popover>
+                  <h2>Take Photo</h2>
+                  <video id="webcam" autoplay playsinline></video>
+                  <canvas id="test-canvas" width="320" height="240"></canvas>
+                  <div class="actions">
+                    <button id="capture">
+                      <i data-lucide="camera"></i> Take Photo
+                    </button>
+                    <button id="crop">
+                      <i data-lucide="crop"></i> Take Cropped Photo
+                    </button>
+                  </div>
+                </div>
+                <label class="upload-button">
+                  <input type="file" id="photo.upload" accept="image/*" />
+                  <i data-lucide="upload"></i>
+                  <span>Upload Image</span>
+                </label>
+                <div class="label-separator">Photo Presets</div>
+                <button class="photo-preset" data-photo-preset>
+                  <img src="/assets/images/photos/preset_1.jpg" />
+                </button>
+                <button class="photo-preset" data-photo-preset>
+                  <img src="/assets/images/photos/preset_2.jpg" />
+                </button>
+                <button class="photo-preset" data-photo-preset>
+                  <img src="/assets/images/photos/preset_3.jpg" />
+                </button>
+                <button class="photo-preset" data-photo-preset>
+                  <img src="/assets/images/photos/preset_4.jpg" />
+                </button>
+                <button class="photo-preset" data-photo-preset>
+                  <img src="/assets/images/photos/preset_5.jpg" />
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="option-row">
+            <label class="option">
+              <span>Align</span>
+              <select data-size="mini" id="photo.align">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="start">
+                  <span class="option-label">Start</span>
+                </option>
+                <option value="center" selected>
+                  <span class="option-label">Center</span>
+                </option>
+                <option value="end">
+                  <span class="option-label">End</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Size</span>
+              <select data-size="mini" id="photo.size">
+                <button>
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="xsmall">
+                  <span class="option-label">X-Small</span>
+                </option>
+                <option value="small">
+                  <span class="option-label">Small</span>
+                </option>
+                <option value="regular" selected>
+                  <span class="option-label">Regular</span>
+                </option>
+                <option value="large">
+                  <span class="option-label">Large</span>
+                </option>
+                <option value="xlarge">
+                  <span class="option-label">X-Large</span>
+                </option>
+                <option value="xxlarge">
+                  <span class="option-label">XX-Large</span>
+                </option>
+              </select>
+            </label>
+            <label class="option">
+              <span>Vertical Position</span>
+              <input
+                type="number"
+                id="photo.position"
+                min="0"
+                max="100"
+                step="1"
+                value="40"
+                data-size="mini"
+              />
+            </label>
+            <button class="magic" id="remove-bg">
+              <i data-lucide="wand-sparkles"></i> Remove Background
+              <span class="status">
+                <i data-lucide="loader" class="loading"></i>
+                <span class="text">Prettifying...</span>
+              </span>
+            </button>
+            <button id="photo.clear" class="clear-button" data-clear>
+              <i data-lucide="trash-2"></i>
+              <span>Clear Image</span>
+            </button>
+          </div>
+          <!-- background selection & style -->
+          <label class="option">
+            <span><i data-lucide="wallpaper"></i> Background</span>
+            <select id="background.texture">
+              <button>
+                <selectedcontent></selectedcontent>
+              </button>
+              <option value="">
+                <span class="option-label">None</span>
+              </option>
+              <option value="/assets/textures/clean.png">
+                <span class="option-label">Clean</span>
+              </option>
+              <option value="/assets/textures/old.png" selected>
+                <span class="option-label">Old</span>
+              </option>
+              <option value="/assets/textures/crumpled.png">
+                <span class="option-label">Crumpled</span>
+              </option>
+              <option value="/assets/textures/folded.png">
+                <span class="option-label">Folded</span>
+              </option>
+              <option value="/assets/textures/spilled.png">
+                <span class="option-label">Spilled</span>
+              </option>
+            </select>
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Background Color</span>
+              <input
+                type="color"
+                id="background.color"
+                value="#ecd9a7"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Background Texture Opacity</span>
+              <input
+                type="number"
+                id="background.opacity"
+                min="0"
+                max="1"
+                step="0.1"
+                value="0.5"
+                data-size="mini"
+              />
+            </label>
+          </div>
+          <!-- border selection & style -->
+          <label class="option">
+            <span><i data-lucide="square-dashed-top-solid"></i> Border</span>
+            <select id="border.texture">
+              <button>
+                <selectedcontent></selectedcontent>
+              </button>
+              <option value="" selected>
+                <span class="option-label">None</span>
+              </option>
+              <option value="/assets/borders/barbed.png">
+                <span class="option-label">Barbed</span>
+              </option>
+              <option value="/assets/borders/fancy.png">
+                <span class="option-label">Fancy</span>
+              </option>
+              <option value="/assets/borders/rope.png">
+                <span class="option-label">Rope</span>
+              </option>
+            </select>
+          </label>
+          <div class="option-row">
+            <label class="option">
+              <span>Border Color</span>
+              <input
+                type="color"
+                id="border.color"
+                value="#66490a"
+                data-size="mini"
+              />
+            </label>
+            <label class="option">
+              <span>Border Texture Opacity</span>
+              <input
+                type="number"
+                id="border.opacity"
+                min="0"
+                max="1"
+                step="0.1"
+                value="1.0"
+                data-size="mini"
+              />
+            </label>
+          </div>
+        </div>
+        <!-- executable options -->
+        <div class="actions">
+          <label>
+            <input type="checkbox" data-type="switch" id="data.autoGen" />
+            <span>Auto Generate</span>
+          </label>
+          <button class="magic" id="generate">
+            Generate
+            <div class="kbd">
+              <kbd><i data-lucide="command"></i></kbd>
+              <kbd><i data-lucide="corner-down-left"></i></kbd>
+            </div>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+      <!-- preview window -->
+      <div class="preview">
+        <div class="header">
+          <h2><i data-lucide="eye"></i> Preview</h2>
+          <div class="actions">
+            <button popovertarget="download-options">
+              <i data-lucide="share"></i>
+            </button>
+            <div id="download-options" popover>
+              <h2>Share & Export</h2>
+              <div class="share">
+                <img
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABcCAYAAADj79JYAAAAAklEQVR4AewaftIAAAJZSURBVO3BQWolQQwFwXyi73/lnK3wokzRf2QbFBFV1phijSrWqGKNevgiCZNUJiVhkkpXrFHFGlWsUQ/fUPmkJJwk4YbKGyqflISTYo0q1qhijXq4lIQbKjdUuiR0KidJ6FRuJOGGyo1ijSrWqGKNevjjkvCXFGtUsUYVa9TDL6fSJeFE5Tcr1qhijSrWqIdLKv9TEk5U/ieV/6lYo4o1qlijHr6RhJ+k0iWhU+mS0KmcJGFSsUYVa1SxRj18ofKbJKFT6ZJwQ+UnFWtUsUYVa9TDhyXhDZUuCV0SOpUuCSdJOFG5kYRO5aRYo4o1qlijHr5IwolKl4ROpUtCp3JD5Y0kdCpdEk6S0KmcJKFT6Yo1qlijijUqqhwk4UTlRhI6lS4JnUqXhBsqJ0l4Q+VGsUYVa1SxRj18kYQTlS4JnUqXhE7lRhLeSMKJSpeETqVLwhvFGlWsUcUa9fBhSehUuiR0Kp3KSRI6lU9SuZGEE5WuWKOKNapYox6+ULmhckPlJAmflIQTlUnFGlWsUcUa9fBFEiapnKh0SeiSMEmlS0KnclKsUcUaVaxRD99Q+aQk3EhCp9Il4Y0kdCpdEjqVTuVGsUYVa1SxRj1cSsINlTdUTlTeSEKXhJMk3FDpijWqWKOKNerhl1HpktCp3EhCp3Ki0iWhU+mScKNYo4o1qlijHn45lRtJeCMJJ0noVG4Ua1SxRhVr1MMllb8sCZ1Kl4ROpUtCl4RO5aRYo4o1qlijHr6RhJ+UhE6lS0Kn8obKG0noVLpijSrWqGKNiiprTLFGFWtUsUb9A0Zf/MlBYgNfAAAAAElFTkSuQmCC"
+                  id="qr"
+                />
+                <span class="code" id="code"></span>
+              </div>
+              <div class="actions">
+                <button id="copy" class="full">
+                  <i data-lucide="link"></i> Share Link
+                  <span class="status">
+                    <i data-lucide="check"></i>
+                    <span class="text">Generated!</span>
+                  </span>
+                </button>
+                <button id="png" class="full">
+                  <i data-lucide="image"></i> Save as PNG
+                </button>
+                <button id="pdf" class="full">
+                  <i data-lucide="file-text"></i> Save as PDF
+                </button>
+                <button id="print" class="full">
+                  <i data-lucide="printer"></i> Print
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas width="850" height="1100" id="canvas"></canvas>
+      </div>
+    </div>
+    <!-- <textarea id="logs"></textarea> -->
+  </body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "ku-hsd",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run index.ts",
+    "start": "bun run index.ts",
+    "type-check": "tsc --noEmit",
+    "type-check:client": "tsc --noEmit -p client/tsconfig.json",
+    "type-check:server": "tsc --noEmit -p server/tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "@imgly/background-removal-node": "^1.4.5",
+    "ansi-styles": "^6.2.3",
+    "image-to-pdf": "^3.0.2",
+    "qrcode": "^1.5.4"
+  }
+}
